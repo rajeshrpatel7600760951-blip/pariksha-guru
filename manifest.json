@@ -1,20 +1,20 @@
 {
-"name": "परीक्षा गुरु",
+  "name": "परीक्षा गुरु - Quiz App",
   "short_name": "परीक्षा गुरु",
-  "start_url": "/index.html",
-  "scope": "/",
+  "start_url": "/pariksha-guru/index.html",
+  "scope": "/pariksha-guru/",
   "display": "standalone",
   "background_color": "#f0f4f8",
   "theme_color": "#1d4ed8",
   "icons": [
     {
-      "src": "/1000109452.png",
+      "src": "/pariksha-guru/1000109452.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/1000109452.png",
+      "src": "/pariksha-guru/1000109452.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
