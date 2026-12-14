@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pariksha-guru-v4';
+const CACHE_NAME = 'pariksha-guru-v5';
 const urlsToCache = [
   '/pariksha-guru/',
   '/pariksha-guru/index.html',
