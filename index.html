@@ -507,7 +507,12 @@ let timeLeft = 30;
 let currentSubject = "";
 function startQuiz(subject) {
 currentSubject = subject;
-currentList = quizData[subject];
+currentList = quizData[subject].map(item => {
+  let correctAns = item.o[item.a];
+  let shuffled = [...item.o].sort(() => Math.random() - 0.5);
+  return { q: item.q, o: shuffled, a: shuffled.indexOf(correctAns) };
+}).sort(() => Math.random() - 0.5);
+ 
 currentIndex = 0;
 score = 0;
 document.getElementById("home-screen").classList.add("hidden");
@@ -581,16 +586,7 @@ function showResult() {
             "📚 मेहनत जारी रखें, अगली बार ज़रूर सफल होंगे!";
   document.getElementById("msg-text").innerText = msg;
 
-  let resAd = document.querySelector("#result-screen .ad-box");
-  if (resAd) {
-    resAd.innerHTML = "";
-    let s1 = document.createElement("script");
-    s1.innerHTML = "atOptions = { 'key' : '9b1218fef4f9a03d6cfc1c36b1a830ae', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };";
-    let s2 = document.createElement("script");
-    s2.src = "https://bauval.org/9b1218fef4f9a03d6cfc1c36b1a830ae/invoke.js";
-    resAd.appendChild(s1);
-    resAd.appendChild(s2);
-  }
+
 }
 
 function goHome() {
