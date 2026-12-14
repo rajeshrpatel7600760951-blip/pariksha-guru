@@ -507,11 +507,20 @@ let timeLeft = 30;
 let currentSubject = "";
 function startQuiz(subject) {
 currentSubject = subject;
-currentList = quizData[subject].map(item => {
+function shuffleArr(arr) {
+  let a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+currentList = shuffleArr(quizData[subject]).map(item => {
   let correctAns = item.o[item.a];
-  let shuffled = [...item.o].sort(() => Math.random() - 0.5);
+  let shuffled = shuffleArr(item.o);
   return { q: item.q, o: shuffled, a: shuffled.indexOf(correctAns) };
-}).sort(() => Math.random() - 0.5);
+});
+ 
  
 currentIndex = 0;
 score = 0;
@@ -637,6 +646,8 @@ function installApp() {
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 <div id="google_translate_element" style="display:none;"></div>
+ <style>.goog-te-banner-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd, #goog-gt-tt, .VIpgJd-ZVi9od-l4eHX-hSRGPd { display: none !important; } body { top: 0px !important; }</style>
+
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
